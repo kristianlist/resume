@@ -81,7 +81,9 @@ There are no tests in this project, and no test script is defined in [package.js
 
 ## Deployment
 
-`pnpm build` produces a fully static site in `dist/` (configured in [svelte.config.js](svelte.config.js)) that can be served by any static host. No CI/CD pipeline, Dockerfile, or hosting configuration exists in this repository — ⚠️ how the site is actually published could not be verified from the code; confirm the hosting target before relying on this section.
+The site is hosted on [Cloudflare Pages](https://pages.cloudflare.com), which is connected to this repository and builds automatically from the `main` branch — pushing to `main` deploys. It is served at [cv.kristianlist.dev](https://cv.kristianlist.dev) and [kristianlist.pages.dev](https://kristianlist.pages.dev).
+
+`pnpm build` produces the fully static site in `dist/` (configured in [svelte.config.js](svelte.config.js)); the build configuration lives in the Cloudflare Pages dashboard, not in this repository.
 
 ## Caveats
 

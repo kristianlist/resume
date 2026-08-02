@@ -22,6 +22,10 @@ pnpm format       # prettier --write
 
 There are no tests and no test runner configured.
 
+## Deployment
+
+Cloudflare Pages builds from the `main` branch of this repo — pushing to `main` deploys to cv.kristianlist.dev / kristianlist.pages.dev. Build settings live in the Cloudflare dashboard, not the repo.
+
 ## Architecture
 
 Single-route SvelteKit app, fully prerendered with SSR disabled (`src/routes/+layout.ts`: `prerender = true`, `ssr = false`), built with `@sveltejs/adapter-static` to `dist/`. Any server-only SvelteKit feature will not work.
