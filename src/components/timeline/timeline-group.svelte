@@ -1,10 +1,13 @@
 <script lang="ts">
   import { Heading } from 'flowbite-svelte';
+  import type { Snippet } from 'svelte';
 
-  export let title: string;
+  let { title, children }: { title: string; children?: Snippet } = $props();
 </script>
 
 <div>
-  <Heading tag="h3" color="text-secondary-400" class="mb-2 text-2xl font-bold">{title}</Heading>
-  <slot />
+  <Heading tag="h3" class="mb-2 text-2xl font-bold text-secondary-400 dark:text-secondary-400">
+    {title}
+  </Heading>
+  {@render children?.()}
 </div>

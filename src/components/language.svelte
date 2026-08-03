@@ -1,25 +1,28 @@
 <script lang="ts">
-  import { Button, Dropdown, DropdownItem } from 'flowbite-svelte';
+  import { Dropdown, DropdownItem, ToolbarButton } from 'flowbite-svelte';
   import { GlobeOutline } from 'flowbite-svelte-icons';
   import Icon from '@iconify/svelte';
   import { getTolgee, getTranslate } from '@tolgee/svelte';
 
   const { t } = getTranslate();
   const tolgee = getTolgee(['language']);
-  const locales = getTolgee().value.getInitialOptions().availableLanguages as string[];
+  const locales = tolgee.value.getInitialOptions().availableLanguages ?? [];
 
-  function handleLanguageChange(e: string) {
-    $tolgee.changeLanguage(e);
+  let dropdownOpen = $state(false);
+
+  function handleLanguageChange(lang: string) {
+    $tolgee.changeLanguage(lang);
+    dropdownOpen = false;
   }
 </script>
 
-<Button outline={false} color="none">
+<ToolbarButton size="lg" name="Change language">
   <GlobeOutline class="h-5 w-5" />
-</Button>
-<Dropdown>
-  {#each locales as lang}
+</ToolbarButton>
+<Dropdown simple bind:isOpen={dropdownOpen}>
+  {#each locales as lang (lang)}
     <DropdownItem
-      on:click={() => handleLanguageChange(lang)}
+      onclick={() => handleLanguageChange(lang)}
       class="flex flex-row items-center justify-between gap-2 px-4 py-2"
     >
       <Icon icon="circle-flags:{lang}" />

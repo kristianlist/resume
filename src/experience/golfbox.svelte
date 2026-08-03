@@ -19,16 +19,16 @@
       to={null}
       skills={['C#', 'SQL', 'Excel', 'Git', 'Jira', 'Node.js', 'SvelteKit', 'Tailwindcss', 'NPM']}
     >
-      <P weight="light" class="mb-2 whitespace-pre-wrap" color="text-gray-700 dark:text-gray-200">
+      <P weight="light" class="mb-2 whitespace-pre-wrap text-gray-700 dark:text-gray-200">
         {$t('golfbox.head-of-project-management.part1')}
       </P>
-      <P weight="light" class="mb-2 whitespace-pre-wrap" color="text-gray-700 dark:text-gray-200">
+      <P weight="light" class="mb-2 whitespace-pre-wrap text-gray-700 dark:text-gray-200">
         {$t('golfbox.head-of-project-management.part2')}
       </P>
-      <P weight="light" class="mb-2 whitespace-pre-wrap" color="text-gray-700 dark:text-gray-200">
+      <P weight="light" class="mb-2 whitespace-pre-wrap text-gray-700 dark:text-gray-200">
         {$t('golfbox.head-of-project-management.part3')}
       </P>
-      <P weight="light" class="whitespace-pre-wrap" color="text-gray-700 dark:text-gray-200">
+      <P weight="light" class="whitespace-pre-wrap text-gray-700 dark:text-gray-200">
         {$t('golfbox.head-of-project-management.part4')}
       </P>
     </TimelineItem>
@@ -39,11 +39,11 @@
       to={new Date(2021, 7)}
       skills={['C#', 'ASP.NET', 'JavaScript', 'HTML', 'CSS', 'SQL', 'Redmine']}
     >
-      <P weight="light" class="mb-2 whitespace-pre-wrap" color="text-gray-700 dark:text-gray-200">
+      <P weight="light" class="mb-2 whitespace-pre-wrap text-gray-700 dark:text-gray-200">
         {$t('golfbox.technical-product-manager.part1')}
       </P>
 
-      <P weight="light" class="whitespace-pre-wrap" color="text-gray-700 dark:text-gray-200">
+      <P weight="light" class="whitespace-pre-wrap text-gray-700 dark:text-gray-200">
         {$t('golfbox.technical-product-manager.part2')}
       </P>
     </TimelineItem>
@@ -54,10 +54,10 @@
       to={new Date(2019, 11)}
       skills={['C#', 'ASP.NET', 'JavaScript', 'HTML', 'CSS', 'SQL', 'Git', 'Gulp']}
     >
-      <P weight="light" class="mb-2 whitespace-pre-wrap" color="text-gray-700 dark:text-gray-200">
+      <P weight="light" class="mb-2 whitespace-pre-wrap text-gray-700 dark:text-gray-200">
         {$t('golfbox.senior-system-engineer.part1')}
       </P>
-      <P weight="light" class="whitespace-pre-wrap" color="text-gray-700 dark:text-gray-200">
+      <P weight="light" class="whitespace-pre-wrap text-gray-700 dark:text-gray-200">
         {$t('golfbox.senior-system-engineer.part2')}
       </P>
     </TimelineItem>
@@ -68,10 +68,10 @@
       to={new Date(2018, 4)}
       skills={['C#', 'ASP.NET', 'JavaScript', 'HTML', 'CSS', 'SQL']}
     >
-      <P weight="light" class="mb-2 whitespace-pre-wrap" color="text-gray-700 dark:text-gray-200">
+      <P weight="light" class="mb-2 whitespace-pre-wrap text-gray-700 dark:text-gray-200">
         {$t('golfbox.system-engineer.part1')}
       </P>
-      <P weight="light" class="whitespace-pre-wrap" color="text-gray-700 dark:text-gray-200">
+      <P weight="light" class="whitespace-pre-wrap text-gray-700 dark:text-gray-200">
         {$t('golfbox.system-engineer.part2')}
       </P>
     </TimelineItem>

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-A single-page, static personal resume site (Kristian List) built with SvelteKit + Svelte 4, localized in Danish (default), English, and Spanish via Tolgee.
+A single-page, static personal resume site (Kristian List) built with SvelteKit + Svelte 5 (runes), localized in Danish (default), English, and Spanish via Tolgee.
 
 ## Commands
 
@@ -41,4 +41,6 @@ Configured in `src/components/tolgee.svelte`. All UI text goes through `$t('key'
 
 ### Styling
 
-Tailwind CSS + Flowbite plugin. Custom palette in `tailwind.config.cjs`: use `primary`, `secondary`, `accent` color scales (plus brand colors like `linkedin`, `github`). Dark mode is class-based via Flowbite's `DarkMode` component — new styles need `dark:` variants. Prettier runs with the Svelte and Tailwind plugins (class order is enforced by `pnpm lint`).
+Tailwind CSS 4 (CSS-first config — there is no `tailwind.config.*`) + flowbite-svelte v1. Everything lives in `src/app.css`: the `@theme` block defines the `primary`, `secondary`, `accent` color scales, `@custom-variant dark` enables class-based dark mode (toggled by Flowbite's `DarkMode` component — new styles need `dark:` variants), and `@source` directives pull in flowbite-svelte's classes. Prettier runs with the Svelte and Tailwind plugins (class order is enforced by `pnpm lint`; the Tailwind sorter reads `tailwindStylesheet` from `.prettierrc`).
+
+Note: flowbite-svelte v1's internal Navbar open/close state self-closes within the same click in this setup, so `header.svelte` controls the mobile menu with its own `$state` and passes `onclick` to `NavHamburger` (which replaces the internal toggle).

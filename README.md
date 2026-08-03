@@ -32,7 +32,7 @@ pnpm lint         # prettier --check + eslint
 pnpm format       # prettier --write
 ```
 
-Conventions: Prettier (with the Svelte and Tailwind plugins) and ESLint are configured at the root; styling is Tailwind CSS with the Flowbite plugin and a custom palette in [tailwind.config.cjs](tailwind.config.cjs) (`primary`, `secondary`, `accent`). Dark mode is class-based, toggled by Flowbite's `DarkMode` component.
+Conventions: Prettier (with the Svelte and Tailwind plugins) and ESLint (flat config, [eslint.config.js](eslint.config.js)) are configured at the root; styling is Tailwind CSS 4 with a CSS-first config in [src/app.css](src/app.css) — the `@theme` block defines the custom palette (`primary`, `secondary`, `accent`) and `@custom-variant dark` enables class-based dark mode, toggled by Flowbite's `DarkMode` component.
 
 To change resume content: dates, titles, and skill tags are edited directly in the [src/experience/](src/experience/) components; the prose is edited in Tolgee (keys like `golfbox.head-of-project-management.part1`).
 
@@ -40,10 +40,10 @@ To change resume content: dates, titles, and skill tags are edited directly in t
 
 Two optional environment variables are read in [tolgee.svelte](src/components/tolgee.svelte), used only for in-context translation editing during development:
 
-| Variable | Purpose | Default |
-|---|---|---|
-| `VITE_TOLGEE_API_URL` | Tolgee API URL for the dev tools | unset — Tolgee runs CDN-only |
-| `VITE_TOLGEE_API_KEY` | Tolgee API key (secret — keep it in `.env`, which is gitignored) | unset |
+| Variable              | Purpose                                                          | Default                      |
+| --------------------- | ---------------------------------------------------------------- | ---------------------------- |
+| `VITE_TOLGEE_API_URL` | Tolgee API URL for the dev tools                                 | unset — Tolgee runs CDN-only |
+| `VITE_TOLGEE_API_KEY` | Tolgee API key (secret — keep it in `.env`, which is gitignored) | unset                        |
 
 Without them the site still works: translations load from the hardcoded Tolgee CDN prefix `https://cdn.tolg.ee/a195ca7439eb3915750960a830c12766`. The default language (`da`) and available languages (`da`, `en`, `es`) are set in the same file.
 
@@ -51,16 +51,18 @@ Without them the site still works: translations load from the hardcoded Tolgee C
 
 From [package.json](package.json) — runtime:
 
-- `@tolgee/svelte` ^5.24 — localization
+- `@tolgee/svelte` ^7.1 — localization
 
 Key dev dependencies:
 
-- `@sveltejs/kit` ^2.0 with `svelte` ^4.2 and `vite` ^5
+- `@sveltejs/kit` ^2.70 with `svelte` ^5.56 (runes) and `vite` ^8
 - `@sveltejs/adapter-static` ^3.0 — static prerendering
-- `flowbite-svelte` ^0.44 / `flowbite-svelte-icons` 1.4.5 / `flowbite` ^2.3 — UI components
-- `tailwindcss` ^3.3 with `autoprefixer` and `postcss`
-- `@iconify/svelte` ^3.1 — flag icons in the language picker
-- `typescript` ^5, `eslint` ^8, `prettier` ^3
+- `flowbite-svelte` ^1.33 / `flowbite-svelte-icons` ^3.1 / `flowbite` ^3.1 — UI components
+- `tailwindcss` ^4.3 via `@tailwindcss/vite` (no PostCSS setup needed)
+- `@iconify/svelte` ^5.2 — flag icons in the language picker
+- `typescript` ^6.0, `eslint` ^10 (flat config) with `typescript-eslint`, `prettier` ^3
+
+Note for the Cloudflare Pages build: Vite 8 requires Node `^20.19` or `>=22.12` — the Pages project's Node version (dashboard setting) must satisfy that.
 
 No external services are required beyond the Tolgee CDN at runtime.
 

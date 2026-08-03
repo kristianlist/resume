@@ -16,13 +16,13 @@
       to={new Date(2013, 0)}
       skills={['ASP.NET', 'C#', 'Java']}
     >
-      <P weight="light" class="mb-2 whitespace-pre-wrap" color="text-gray-700 dark:text-gray-200">
+      <P weight="light" class="mb-2 whitespace-pre-wrap text-gray-700 dark:text-gray-200">
         {$t('computer_science.part1')}
       </P>
-      <P weight="light" class="mb-2 whitespace-pre-wrap" color="text-gray-700 dark:text-gray-200">
+      <P weight="light" class="mb-2 whitespace-pre-wrap text-gray-700 dark:text-gray-200">
         {$t('computer_science.part2')}
       </P>
-      <P weight="light" class="whitespace-pre-wrap" color="text-gray-700 dark:text-gray-200">
+      <P weight="light" class="whitespace-pre-wrap text-gray-700 dark:text-gray-200">
         {$t('computer_science.part3')}
       </P>
     </TimelineItem>
@@ -33,13 +33,13 @@
       to={new Date(2009, 6)}
       skills={['Dansk', 'Engelsk', 'Billedkunst', 'Fysik', 'Matematik']}
     >
-      <P weight="light" class="mb-2 whitespace-pre-wrap" color="text-gray-700 dark:text-gray-200">
+      <P weight="light" class="mb-2 whitespace-pre-wrap text-gray-700 dark:text-gray-200">
         {$t('stx.part1')}
       </P>
-      <P weight="light" class="mb-2 whitespace-pre-wrap" color="text-gray-700 dark:text-gray-200">
+      <P weight="light" class="mb-2 whitespace-pre-wrap text-gray-700 dark:text-gray-200">
         {$t('stx.part2')}
       </P>
-      <P weight="light" class="whitespace-pre-wrap" color="text-gray-700 dark:text-gray-200">
+      <P weight="light" class="whitespace-pre-wrap text-gray-700 dark:text-gray-200">
         {$t('stx.part3')}
       </P>
     </TimelineItem>

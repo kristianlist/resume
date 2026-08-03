@@ -16,13 +16,13 @@
       to={new Date(2014, 8)}
       skills={['PHP', 'HTML', 'CSS', 'JavaScript']}
     >
-      <P weight="light" class="mb-2 whitespace-pre-wrap" color="text-gray-700 dark:text-gray-200">
+      <P weight="light" class="mb-2 whitespace-pre-wrap text-gray-700 dark:text-gray-200">
         {$t('asom-net.part1')}
       </P>
-      <P weight="light" class="mb-2 whitespace-pre-wrap" color="text-gray-700 dark:text-gray-200">
+      <P weight="light" class="mb-2 whitespace-pre-wrap text-gray-700 dark:text-gray-200">
         {$t('asom-net.part2')}
       </P>
-      <P weight="light" class="whitespace-pre-wrap" color="text-gray-700 dark:text-gray-200">
+      <P weight="light" class="whitespace-pre-wrap text-gray-700 dark:text-gray-200">
         {$t('asom-net.part3')}
       </P>
     </TimelineItem>

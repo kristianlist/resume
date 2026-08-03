@@ -1,5 +1,12 @@
 <script lang="ts">
+  import type { Snippet } from 'svelte';
   import { TolgeeProvider, Tolgee, DevTools, FormatSimple, BackendFetch } from '@tolgee/svelte';
+
+  let { children }: { children?: Snippet } = $props();
+
+  // v7 generates `fallback?: undefined` from its untyped `export let fallback = undefined`,
+  // but any interpolatable value is rendered (their own tests pass a string).
+  const fallback = 'Loading...' as unknown as undefined;
 
   const tolgee = Tolgee()
     .use(DevTools())
@@ -17,7 +24,6 @@
     });
 </script>
 
-<TolgeeProvider {tolgee}>
-  <div slot="fallback">Loading...</div>
-  <slot />
+<TolgeeProvider {tolgee} {fallback}>
+  {@render children?.()}
 </TolgeeProvider>
