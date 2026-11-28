@@ -4,7 +4,16 @@ import ts from 'typescript-eslint';
 import svelte from 'eslint-plugin-svelte';
 import prettier from 'eslint-config-prettier';
 import globals from 'globals';
-import svelteConfig from './svelte.config.js';
+import { loadConfig } from '@sveltejs/load-config';
+
+// SvelteKit 3 keeps the Svelte config in the sveltekit() plugin in vite.config.ts.
+const loadedSvelteConfig = await loadConfig('./', { traverse: false });
+if (!loadedSvelteConfig || 'error' in loadedSvelteConfig) {
+  throw new Error('Could not load the Svelte config from vite.config.ts', {
+    cause: loadedSvelteConfig?.error
+  });
+}
+const svelteConfig = loadedSvelteConfig.config;
 
 export default defineConfig(
   { ignores: ['.svelte-kit/', 'dist/', 'build/'] },

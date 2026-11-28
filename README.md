@@ -51,18 +51,18 @@ Without them the site still works: translations load from the hardcoded Tolgee C
 
 From [package.json](package.json) — runtime:
 
-- `@tolgee/svelte` ^7.1 — localization
+- `@tolgee/svelte` ^7.3 — localization
 
 Key dev dependencies:
 
-- `@sveltejs/kit` ^2.70 with `svelte` ^5.56 (runes) and `vite` ^8
-- `@sveltejs/adapter-static` ^3.0 — static prerendering
+- `@sveltejs/kit` ^3.4 with `svelte` ^5.59 (runes) and `vite` ^8.4
+- `@sveltejs/adapter-static` ^4.0 — static prerendering
 - `flowbite-svelte` ^1.33 / `flowbite-svelte-icons` ^3.1 / `flowbite` ^3.1 — UI components
 - `tailwindcss` ^4.3 via `@tailwindcss/vite` (no PostCSS setup needed)
 - `@iconify/svelte` ^5.2 — flag icons in the language picker
 - `typescript` ^6.0, `eslint` ^10 (flat config) with `typescript-eslint`, `prettier` ^3
 
-Note for the Cloudflare Pages build: Vite 8 requires Node `^20.19` or `>=22.12` — the Pages project's Node version (dashboard setting) must satisfy that.
+Note for the Cloudflare Pages build: SvelteKit 3 requires Node `>=22.17`. The Node version is pinned in [.node-version](.node-version) and the pnpm version in `packageManager` in [package.json](package.json).
 
 No external services are required beyond the Tolgee CDN at runtime.
 
@@ -85,7 +85,7 @@ There are no tests in this project, and no test script is defined in [package.js
 
 The site is hosted on [Cloudflare Pages](https://pages.cloudflare.com), which is connected to this repository and builds automatically from the `main` branch — pushing to `main` deploys. It is served at [cv.kristianlist.dev](https://cv.kristianlist.dev) and [kristianlist.pages.dev](https://kristianlist.pages.dev).
 
-`pnpm build` produces the fully static site in `dist/` (configured in [svelte.config.js](svelte.config.js)); the build configuration lives in the Cloudflare Pages dashboard, not in this repository.
+`pnpm build` produces the fully static site in `dist/` (configured in the `sveltekit()` plugin options in [vite.config.ts](vite.config.ts) — SvelteKit 3 no longer reads `svelte.config.js`); the build configuration lives in the Cloudflare Pages dashboard, not in this repository.
 
 ## Caveats
 
