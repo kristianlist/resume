@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-A single-page, static personal resume site (Kristian List) built with SvelteKit + Svelte 5 (runes), localized in Danish (default), English, and Spanish via Tolgee.
+A single-page, static personal resume site (Kristian List) built with SvelteKit + Svelte 5 (runes), localized in Danish (default) and English via Tolgee.
 
 ## Commands
 
@@ -39,7 +39,7 @@ SvelteKit 3: there is no `svelte.config.js`. Kit/Svelte options (adapter, prepro
 
 ### Localization (Tolgee)
 
-Configured in `src/components/tolgee.svelte`. All UI text goes through `$t('key')`. Translations are NOT in the repo — they're fetched at runtime from the Tolgee CDN (`BackendFetch`), so editing prose requires the Tolgee project, not a code change. If the CDN is unreachable the page only shows the "Loading..." fallback. Optional env vars `VITE_TOLGEE_API_URL` / `VITE_TOLGEE_API_KEY` (in gitignored `.env`) enable in-context translation editing during dev. Languages: `da` (default), `en`, `es`. Switching to `es` overlays a sombrero on the profile photo (intentional easter egg in `+page.svelte`).
+Configured in `src/components/tolgee.svelte`. All UI text goes through `$t('key')`. Translations are NOT in the repo — they're fetched at runtime from the Tolgee CDN (`BackendFetch`), so editing prose requires the Tolgee project, not a code change. If the CDN is unreachable the page only shows the "Loading..." fallback. Optional env vars `VITE_TOLGEE_API_URL` / `VITE_TOLGEE_API_KEY` (in gitignored `.env`) enable in-context translation editing during dev. Languages: `da` (default), `en` — the language picker lists whatever is in `availableLanguages`.
 
 ### Styling
 

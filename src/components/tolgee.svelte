@@ -18,7 +18,7 @@
       // for development
       apiUrl: import.meta.env.VITE_TOLGEE_API_URL,
       apiKey: import.meta.env.VITE_TOLGEE_API_KEY,
-      availableLanguages: ['da', 'en', 'es'],
+      availableLanguages: ['da', 'en'],
       // for production
       staticData: {}
     });

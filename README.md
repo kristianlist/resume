@@ -1,6 +1,6 @@
 # Resume
 
-This is my resume — a single-page, static personal resume site for Kristian List, built with SvelteKit and localized in Danish, English, and Spanish via [Tolgee](https://tolgee.io).
+This is my resume — a single-page, static personal resume site for Kristian List, built with SvelteKit and localized in Danish and English via [Tolgee](https://tolgee.io).
 
 ## Architecture
 
@@ -11,7 +11,7 @@ A single-route SvelteKit app, prerendered to static files with SSR disabled ([+l
 - [src/components/](src/components/) — shared components: [tolgee.svelte](src/components/tolgee.svelte) (i18n setup), [header.svelte](src/components/header.svelte), [language.svelte](src/components/language.svelte), [cursor-gradient.svelte](src/components/cursor-gradient.svelte), [tag.svelte](src/components/tag.svelte), and a [timeline/](src/components/timeline/) family that wraps Flowbite's Timeline with localized date ranges and skill tags.
 - [src/experience/](src/experience/) — one component per resume entry ([golfbox.svelte](src/experience/golfbox.svelte), [asom-net.svelte](src/experience/asom-net.svelte), [edducation.svelte](src/experience/edducation.svelte)). Job/education content lives here as `TimelineItem`s (titles, dates, skills), while all prose text comes from Tolgee translation keys.
 
-All UI text goes through Tolgee's `$t(...)`. At runtime, translations are fetched from the Tolgee CDN (`BackendFetch` prefix in [tolgee.svelte](src/components/tolgee.svelte)); available languages are `da` (default), `en`, and `es`.
+All UI text goes through Tolgee's `$t(...)`. At runtime, translations are fetched from the Tolgee CDN (`BackendFetch` prefix in [tolgee.svelte](src/components/tolgee.svelte)); available languages are `da` (default) and `en`.
 
 ## Developer Guide
 
@@ -45,7 +45,7 @@ Two optional environment variables are read in [tolgee.svelte](src/components/to
 | `VITE_TOLGEE_API_URL` | Tolgee API URL for the dev tools                                 | unset — Tolgee runs CDN-only |
 | `VITE_TOLGEE_API_KEY` | Tolgee API key (secret — keep it in `.env`, which is gitignored) | unset                        |
 
-Without them the site still works: translations load from the hardcoded Tolgee CDN prefix `https://cdn.tolg.ee/a195ca7439eb3915750960a830c12766`. The default language (`da`) and available languages (`da`, `en`, `es`) are set in the same file.
+Without them the site still works: translations load from the hardcoded Tolgee CDN prefix `https://cdn.tolg.ee/a195ca7439eb3915750960a830c12766`. The default language (`da`) and available languages (`da`, `en`) are set in the same file.
 
 ## Dependencies
 
@@ -91,7 +91,6 @@ The site is hosted on [Cloudflare Pages](https://pages.cloudflare.com), which is
 
 - **Translations live outside the repo.** All prose is fetched from the Tolgee CDN at runtime; editing text requires access to the Tolgee project. The `staticData: {}` in [tolgee.svelte](src/components/tolgee.svelte) means nothing is bundled — if the CDN is unreachable the page shows only the "Loading..." fallback.
 - **SSR is off and everything is prerendered** ([+layout.ts](src/routes/+layout.ts)) — server-only SvelteKit features won't work.
-- **Easter egg:** switching the language to Spanish (`es`) overlays a sombrero on the profile photo ([+page.svelte](src/routes/+page.svelte)).
 - The file [edducation.svelte](src/experience/edducation.svelte) has a misspelled name ("edducation") — if you rename it, update the import in [+page.svelte](src/routes/+page.svelte).
 
 ## Ownership & Support
