@@ -1,18 +1,12 @@
 {
-  "extends": "./.svelte-kit/tsconfig.json",
+  // SvelteKit 3 generates its base config (paths, rootDirs, module settings,
+  // allowJs/checkJs, etc.) at node_modules/$app/tsconfig.json during `svelte-kit sync`.
+  // It does not set include/exclude, so they must be listed here.
+  "extends": "$app/tsconfig",
   "compilerOptions": {
-    "allowJs": true,
-    "checkJs": true,
-    "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true,
-    "resolveJsonModule": true,
-    "skipLibCheck": true,
     "sourceMap": true,
-    "strict": true,
-    "moduleResolution": "bundler"
-  }
-  // Path aliases are handled by https://kit.svelte.dev/docs/configuration#alias
-  //
-  // If you want to overwrite includes/excludes, make sure to copy over the relevant includes/excludes
-  // from the referenced tsconfig.json - TypeScript does not merge them in
+    "strict": true
+  },
+  "include": ["src", "*"],
+  "exclude": ["src/service-worker"]
 }

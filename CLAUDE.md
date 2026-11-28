@@ -30,6 +30,8 @@ Cloudflare Pages builds from the `main` branch of this repo — pushing to `main
 
 Single-route SvelteKit app, fully prerendered with SSR disabled (`src/routes/+layout.ts`: `prerender = true`, `ssr = false`), built with `@sveltejs/adapter-static` to `dist/`. Any server-only SvelteKit feature will not work.
 
+SvelteKit 3: there is no `svelte.config.js`. Kit/Svelte options (adapter, preprocess) are passed to `sveltekit()` in `vite.config.ts`; `eslint.config.js` loads them via `@sveltejs/load-config`. `tsconfig.json` extends `$app/tsconfig` (generated into `node_modules/$app/` by `svelte-kit sync`, which `prepare` runs on install).
+
 - `src/routes/+layout.svelte` — global shell: background image, cursor-following gradient, header (language picker, dark-mode toggle), and the Tolgee provider wrapping everything.
 - `src/routes/+page.svelte` — the entire resume: sticky intro column plus About/Experience/Education sections navigated by hash links.
 - `src/components/timeline/` — wrappers around Flowbite's Timeline that add localized date ranges (`from`/`to` as `Date`, `to: null` = "now") and skill `Tag`s.
