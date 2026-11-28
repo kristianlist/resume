@@ -11,7 +11,7 @@
   const tolgee = Tolgee()
     .use(DevTools())
     .use(FormatSimple())
-    .use(BackendFetch({ prefix: 'https://cdn.tolg.ee/a195ca7439eb3915750960a830c12766' }))
+    .use(BackendFetch({ prefix: 'https://cdn.tolg.ee/e8c7f3c8a509199f3f6cc2351d3c7f48' }))
     .init({
       language: 'da',
 
