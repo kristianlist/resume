@@ -12,9 +12,7 @@
   import AsomNet from '../experience/asom-net.svelte';
   import Edducation from '../experience/edducation.svelte';
   import { page } from '$app/state';
-  import { getTranslate, getTolgee } from '@tolgee/svelte';
-
-  const tolgee = getTolgee(['language']);
+  import { getTranslate } from '@tolgee/svelte';
 
   const { t } = getTranslate();
 
@@ -70,15 +68,8 @@
       <!-- intro -->
       <div class="-z-10 flex flex-col items-center">
         <!-- image -->
-        <div class="relative h-40 w-40 justify-self-center lg:h-60 lg:w-60">
+        <div class="h-40 w-40 justify-self-center lg:h-60 lg:w-60">
           <img src="profile.jpg" alt="profile" class="profile rounded-full object-cover" />
-
-          <img
-            src="sombrero.png"
-            alt="sombrero"
-            class="absolute top-0 -mt-4 w-fit scale-x-[-1]"
-            class:hidden={$tolgee.getLanguage() !== 'es'}
-          />
         </div>
 
         <Heading tag="h1" class="w-auto leading-loose">Kristian List</Heading>
